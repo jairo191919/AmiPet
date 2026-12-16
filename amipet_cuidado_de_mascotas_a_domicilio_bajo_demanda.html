@@ -1,0 +1,2227 @@
+<!DOCTYPE html>
+<html lang="es-PE" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AmiPet: Cuidadores verificados para tu mascota, en menos de 90 minutos. Plataforma web de cuidado de mascotas a domicilio bajo demanda en Lima." />
+  <title>AmiPet | Cuidadores verificados para tu mascota, en menos de 90 minutos</title>
+
+  <!-- Google Fonts: Poppins para títulos y enlaces destacados, Inter para cuerpo de texto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. VARIABLES CSS Y TOKENS DE DISEÑO
+       ========================================================================== */
+    :root {
+      /* Paleta Principal: Azul Petróleo Profundo (Confianza y Seguridad) */
+      --color-primary: #0F4C5C;
+      --color-primary-dark: #09323D;
+      --color-primary-light: #1B6B80;
+      --color-primary-tint: #E6F1F4;
+
+      /* Color de Acento Cálido: Coral / Naranja (Acción, Calidez y Rapidez) */
+      --color-accent: #F26430;
+      --color-accent-hover: #D94E1F;
+      --color-accent-tint: #FFF0EB;
+
+      /* Soporte Secundario: Verde Esmeralda / Dorado Suave */
+      --color-success: #16805A;
+      --color-success-tint: #E7F6F0;
+      --color-warning-tint: #FEF6E7;
+      --color-warning-text: #9A6700;
+
+      /* Fondos Claros Crema y Blanco */
+      --bg-body: #FAF8F5;
+      --bg-surface: #FFFFFF;
+      --bg-surface-alt: #F3EFEA;
+
+      /* Textos con alto contraste accesible */
+      --text-main: #1A262B;
+      --text-muted: #4E5E66;
+      --text-light: #FFFFFF;
+
+      /* Bordes, Sombras y Radios */
+      --border-color: #E2DDD5;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --radius-pill: 9999px;
+
+      --shadow-sm: 0 2px 8px rgba(15, 76, 92, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 76, 92, 0.09);
+      --shadow-lg: 0 16px 36px rgba(15, 76, 92, 0.13);
+
+      /* Tipografía y Espaciado */
+      --font-heading: 'Poppins', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --container-max: 1180px;
+      --transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    /* ==========================================================================
+       2. RESET Y ESTILOS BASE (MOBILE-FIRST)
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+      color: var(--color-primary-dark);
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    p {
+      color: var(--text-muted);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .section {
+      padding: 4.5rem 0;
+    }
+
+    .section-alt {
+      background-color: var(--bg-surface);
+    }
+
+    .section-cream {
+      background-color: var(--bg-surface-alt);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto 3rem auto;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background-color: var(--color-primary-tint);
+      color: var(--color-primary);
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 0.85rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+      margin-bottom: 0.85rem;
+    }
+
+    .section-header p {
+      font-size: 1.05rem;
+    }
+
+    /* Botones Reutilizables */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.85rem 1.6rem;
+      border-radius: var(--radius-pill);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: center;
+    }
+
+    .btn-primary {
+      background-color: var(--color-accent);
+      color: var(--text-light);
+      box-shadow: 0 6px 18px rgba(242, 100, 48, 0.28);
+    }
+
+    .btn-primary:hover, .btn-primary:focus-visible {
+      background-color: var(--color-accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(242, 100, 48, 0.36);
+    }
+
+    .btn-outline {
+      background-color: var(--bg-surface);
+      color: var(--color-primary);
+      border-color: var(--color-primary);
+    }
+
+    .btn-outline:hover, .btn-outline:focus-visible {
+      background-color: var(--color-primary);
+      color: var(--text-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 0.6rem 1.25rem;
+      font-size: 0.88rem;
+    }
+
+    /* Animaciones suaves al hacer scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       3. NAVBAR STICKY Y MENÚ HAMBURGUESA MÓVIL
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--color-primary);
+    }
+
+    .brand-logo span.accent-dot {
+      color: var(--color-accent);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 1.35rem;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-main);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--color-accent);
+    }
+
+    .nav-cta-desktop {
+      display: none;
+    }
+
+    .hamburger-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-primary-tint);
+      color: var(--color-primary);
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    /* Menú desplegable móvil */
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1.25rem;
+      gap: 0.85rem;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      padding: 0.5rem 0.25rem;
+      font-weight: 600;
+      color: var(--text-main);
+      border-bottom: 1px solid var(--bg-surface-alt);
+    }
+
+    @media (min-width: 1024px) {
+      .nav-links {
+        display: flex;
+      }
+      .nav-cta-desktop {
+        display: inline-flex;
+      }
+      .hamburger-btn, .mobile-menu {
+        display: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION
+       ========================================================================== */
+    .hero {
+      padding: 3.5rem 0 4.5rem;
+      background: radial-gradient(circle at top right, #E6F1F4 0%, #FAF8F5 55%, #FFF0EB 100%);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .hero-subtitle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--color-primary);
+      margin-bottom: 1.2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+      color: var(--color-primary-dark);
+      margin-bottom: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 span {
+      color: var(--color-accent);
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 1.8rem;
+      max-width: 600px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .hero-badges {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .hero-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background-color: var(--bg-surface);
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--color-primary-dark);
+    }
+
+    .hero-badge-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: var(--color-primary-tint);
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Ilustración vectorial Hero */
+    .hero-visual {
+      background: linear-gradient(145deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      color: var(--text-light);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-visual-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .status-pulse {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background-color: #34D399;
+      border-radius: 50%;
+      margin-right: 6px;
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25);
+    }
+
+    /* ==========================================================================
+       5. TARJETAS DE PROBLEMA Y SOLUCIÓN
+       ========================================================================== */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.15rem;
+    }
+
+    .card-icon.coral {
+      background-color: var(--color-accent-tint);
+      color: var(--color-accent);
+    }
+
+    .card-icon.teal {
+      background-color: var(--color-primary-tint);
+      color: var(--color-primary);
+    }
+
+    .card-icon.green {
+      background-color: var(--color-success-tint);
+      color: var(--color-success);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.65rem;
+    }
+
+    /* ==========================================================================
+       6. CUSTOMER JOURNEY (LÍNEA DE TIEMPO 6 PASOS)
+       ========================================================================== */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .step-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.65rem;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: var(--color-primary);
+      color: var(--text-light);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .step-card:last-child .step-number {
+      background-color: var(--color-accent);
+    }
+
+    /* ==========================================================================
+       7. SERVICIOS, TARIFAS Y SIMULADOR INTERACTIVO
+       ========================================================================== */
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.25rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.95rem;
+    }
+
+    th {
+      background-color: var(--color-primary);
+      color: var(--text-light);
+      font-family: var(--font-heading);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .surcharge-note {
+      background-color: var(--color-warning-tint);
+      border-left: 4px solid var(--color-accent);
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      color: var(--text-main);
+      margin-bottom: 3rem;
+    }
+
+    /* Simulador Interactivo */
+    .simulator-box {
+      background: var(--bg-surface);
+      border: 2px solid var(--color-primary-tint);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 860px) {
+      .simulator-box {
+        grid-template-columns: 1.15fr 0.85fr;
+        padding: 2.5rem;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 0.45rem;
+      color: var(--color-primary-dark);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.78rem 1rem;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      background-color: var(--bg-surface);
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      background: var(--bg-body);
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .checkbox-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--color-accent);
+      cursor: pointer;
+    }
+
+    .simulator-result {
+      background: linear-gradient(160deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+      color: var(--text-light);
+      border-radius: var(--radius-md);
+      padding: 1.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sim-price-main {
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin: 0.35rem 0;
+    }
+
+    .sim-breakdown {
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      padding-top: 1rem;
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      font-size: 0.92rem;
+    }
+
+    .sim-row {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .sim-badge {
+      display: inline-block;
+      background-color: var(--color-accent);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 0.5rem;
+    }
+
+    /* ==========================================================================
+       8. TABLA COMPARATIVA CON COMPETENCIA (COLUMNA AMIPET DESTACADA)
+       ========================================================================== */
+    .comp-table th.amipet-col {
+      background-color: var(--color-accent);
+      color: #FFFFFF;
+    }
+
+    .comp-table td.amipet-col {
+      background-color: #FFF8F5;
+      font-weight: 600;
+      color: var(--color-primary-dark);
+      border-left: 2px solid var(--color-accent);
+      border-right: 2px solid var(--color-accent);
+    }
+
+    .comp-table tr:last-child td.amipet-col {
+      border-bottom: 2px solid var(--color-accent);
+    }
+
+    /* ==========================================================================
+       9. MERCADO, ESTADÍSTICAS Y BUYER PERSONA (KAMILA REYES)
+       ========================================================================== */
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-number {
+      font-family: var(--font-heading);
+      font-size: 2.35rem;
+      font-weight: 800;
+      color: var(--color-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-source {
+      display: block;
+      margin-top: 0.75rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .persona-wrapper {
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 920px) {
+      .persona-wrapper {
+        grid-template-columns: 0.9fr 1.1fr;
+      }
+    }
+
+    .persona-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--color-primary);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .persona-header {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .persona-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+      color: #FFFFFF;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .persona-list li {
+      margin-bottom: 0.75rem;
+      font-size: 0.93rem;
+    }
+
+    .persona-list strong {
+      color: var(--color-primary-dark);
+    }
+
+    /* ==========================================================================
+       10. COBERTURA GEOGRÁFICA (CHIPS + MAPA ESQUEMÁTICO SVG)
+       ========================================================================== */
+    .coverage-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .coverage-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .district-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 1.25rem 0;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background-color: var(--color-primary-tint);
+      color: var(--color-primary-dark);
+      font-weight: 600;
+      padding: 0.6rem 1.1rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(15, 76, 92, 0.2);
+      font-size: 0.92rem;
+    }
+
+    /* ==========================================================================
+       11. MODELO DE NEGOCIO Y BUSINESS MODEL CANVAS (9 BLOQUES)
+       ========================================================================== */
+    .bmc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .bmc-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 1080px) {
+      .bmc-grid {
+        grid-template-columns: repeat(5, 1fr);
+        grid-template-rows: auto auto auto;
+      }
+      /* Distribución clásica del Business Model Canvas en escritorio */
+      .bmc-partners { grid-column: 1; grid-row: 1 / 3; }
+      .bmc-activities { grid-column: 2; grid-row: 1; }
+      .bmc-resources { grid-column: 2; grid-row: 2; }
+      .bmc-value { grid-column: 3; grid-row: 1 / 3; }
+      .bmc-relations { grid-column: 4; grid-row: 1; }
+      .bmc-channels { grid-column: 4; grid-row: 2; }
+      .bmc-segments { grid-column: 5; grid-row: 1 / 3; }
+      .bmc-costs { grid-column: 1 / 3; grid-row: 3; }
+      .bmc-revenue { grid-column: 3 / 6; grid-row: 3; }
+    }
+
+    .bmc-block {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .bmc-block h4 {
+      font-size: 0.95rem;
+      color: var(--color-primary);
+      margin-bottom: 0.65rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid var(--color-primary-tint);
+    }
+
+    .bmc-block.highlight-block {
+      border-color: var(--color-accent);
+      background-color: #FFFBF9;
+    }
+
+    .bmc-block.highlight-block h4 {
+      color: var(--color-accent);
+      border-bottom-color: var(--color-accent-tint);
+    }
+
+    .bmc-block ul {
+      list-style: disc;
+      padding-left: 1.15rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .bmc-block li {
+      margin-bottom: 0.4rem;
+    }
+
+    /* ==========================================================================
+       12. ACORDEÓN DE PREGUNTAS FRECUENTES (FAQs)
+       ========================================================================== */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 1.2rem 1.4rem;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--color-primary-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      padding: 0 1.4rem;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 260px;
+      padding-bottom: 1.25rem;
+    }
+
+    .faq-chevron {
+      transition: transform 0.25s ease;
+      color: var(--color-accent);
+      font-weight: 700;
+    }
+
+    .faq-item.active .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* ==========================================================================
+       13. SECCIÓN SÉ CUIDADOR Y FORMULARIO DEMOSTRACIÓN
+       ========================================================================== */
+    .caregiver-box {
+      background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+      color: var(--text-light);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    @media (min-width: 880px) {
+      .caregiver-box {
+        grid-template-columns: 1.05fr 0.95fr;
+        padding: 3rem;
+      }
+    }
+
+    .caregiver-box h2, .caregiver-box h3 {
+      color: #FFFFFF;
+    }
+
+    .caregiver-box p {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .caregiver-form-card {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+    }
+
+    .caregiver-form-card h3 {
+      color: var(--color-primary-dark);
+      margin-bottom: 1rem;
+    }
+
+    .form-feedback {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .form-feedback.success {
+      display: block;
+      background-color: var(--color-success-tint);
+      color: var(--color-success);
+      border: 1px solid var(--color-success);
+    }
+
+    .form-feedback.error {
+      display: block;
+      background-color: var(--color-accent-tint);
+      color: var(--color-accent-hover);
+      border: 1px solid var(--color-accent);
+    }
+
+    /* ==========================================================================
+       14. FOOTER Y FUENTES BIBLIOGRÁFICAS
+       ========================================================================== */
+    footer {
+      background-color: var(--color-primary-dark);
+      color: rgba(255, 255, 255, 0.85);
+      padding: 4rem 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    @media (min-width: 820px) {
+      .footer-grid {
+        grid-template-columns: 1.2fr 0.8fr 1fr;
+      }
+    }
+
+    footer h4 {
+      color: #FFFFFF;
+      font-size: 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    footer ul li {
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    footer a:hover {
+      color: var(--color-accent);
+    }
+
+    .sources-box {
+      margin-top: 2rem;
+      padding: 1.25rem;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-md);
+      font-size: 0.82rem;
+    }
+
+    .sources-box h5 {
+      color: #FFFFFF;
+      font-family: var(--font-heading);
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .sources-box ul {
+      list-style: disc;
+      padding-left: 1.2rem;
+    }
+
+    .academic-legend {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.75);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       NAVBAR STICKY
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#inicio" class="brand-logo" aria-label="Inicio AmiPet">
+        <!-- SVG Huella + Escudo -->
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#0F4C5C"/>
+          <circle cx="12" cy="14" r="2.3" fill="#F26430"/>
+          <circle cx="18" cy="11.5" r="2.3" fill="#F26430"/>
+          <circle cx="24" cy="14" r="2.3" fill="#F26430"/>
+          <path d="M18 17C14.5 17 12 19.6 12 22.3C12 24.1 13.4 25.2 15.2 25.2C16.3 25.2 17.1 24.8 18 24.8C18.9 24.8 19.7 25.2 20.8 25.2C22.6 25.2 24 24.1 24 22.3C24 19.6 21.5 17 18 17Z" fill="#FFFFFF"/>
+        </svg>
+        <span>Ami<span class="accent-dot">Pet</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#problema">Problema</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#servicios">Servicios y tarifas</a>
+        <a href="#seguridad">Seguridad</a>
+        <a href="#mercado">Mercado</a>
+        <a href="#modelo-negocio">Modelo de negocio</a>
+        <a href="#cuidadores">Cuidadores</a>
+      </nav>
+
+      <a href="#simulador" class="btn btn-primary btn-sm nav-cta-desktop">Reserva ahora</a>
+
+      <button class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir menú de navegación" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Menú móvil -->
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Navegación móvil">
+      <a href="#problema">Problema</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#servicios">Servicios y tarifas</a>
+      <a href="#seguridad">Seguridad</a>
+      <a href="#mercado">Mercado</a>
+      <a href="#modelo-negocio">Modelo de negocio</a>
+      <a href="#cuidadores">Cuidadores</a>
+      <a href="#simulador" class="btn btn-primary" style="margin-top:0.5rem;">Reserva ahora</a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <!-- ======================================================================
+         HERO SECTION
+         ====================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-subtitle-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F26430" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Plataforma web de cuidado de mascotas a domicilio bajo demanda
+          </div>
+          <h1>Cuidadores verificados para tu mascota, <span>en menos de 90 minutos.</span></h1>
+          <p class="hero-desc">
+            Conectamos en tiempo real a dueños de mascotas en Lima con cuidadores independientes verificados y capacitados. Cuidado a domicilio por horas ante imprevistos, compromisos sociales o emergencias laborales, sin traslados estresantes.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#simulador" class="btn btn-primary">Reservar un cuidador</a>
+            <a href="#cuidadores" class="btn btn-outline">Quiero ser cuidador</a>
+          </div>
+
+          <!-- Tres insignias solicitadas -->
+          <div class="hero-badges">
+            <div class="hero-badge">
+              <div class="hero-badge-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <span>Respuesta en menos de 90 min</span>
+            </div>
+            <div class="hero-badge">
+              <div class="hero-badge-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <span>GPS en vivo</span>
+            </div>
+            <div class="hero-badge">
+              <div class="hero-badge-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M2 12h20"/></svg>
+              </div>
+              <span>Respaldo veterinario</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta visual ilustrativa SVG sin imágenes externas -->
+        <div class="hero-visual reveal" role="region" aria-label="Vista previa de atención AmiPet">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.85rem; font-weight:600;"><span class="status-pulse"></span>Cuidadores activos en tu distrito</span>
+            <span style="background:rgba(255,255,255,0.18); padding:0.25rem 0.75rem; border-radius:999px; font-size:0.78rem;">Pago Escrow Activo</span>
+          </div>
+
+          <div class="hero-visual-card">
+            <div style="display:flex; align-items:center; gap:0.85rem; margin-bottom:0.85rem;">
+              <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+                <circle cx="22" cy="22" r="22" fill="#F26430"/>
+                <path d="M14 23l5 5 11-11" stroke="#FFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div>
+                <div style="font-family:var(--font-heading); font-weight:700; font-size:1rem;">Perfil Verificado con Antecedentes</div>
+                <div style="font-size:0.82rem; opacity:0.85;">Atención directa en la comodidad de tu hogar</div>
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; font-size:0.82rem;">
+              <div style="background:rgba(0,0,0,0.2); padding:0.75rem; border-radius:10px;">
+                <strong>Reportes cada 2 h</strong><br/>Fotos periódicas en tiempo real
+              </div>
+              <div style="background:rgba(0,0,0,0.2); padding:0.75rem; border-radius:10px;">
+                <strong>Cobertura Médica</strong><br/>Asistencia veterinaria de emergencia
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual-card" style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-size:0.8rem; opacity:0.85;">Modalidad bajo demanda</div>
+              <div style="font-family:var(--font-heading); font-weight:700; font-size:1.05rem;">Sin descargar apps · 100 % Web</div>
+            </div>
+            <span style="background:#F26430; color:#fff; padding:0.4rem 0.9rem; border-radius:999px; font-weight:700; font-size:0.85rem;">&lt; 90 min</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         EL PROBLEMA (3 TARJETAS)
+         ====================================================================== -->
+    <section id="problema" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">El Problema</span>
+          <h2>¿Surge un imprevisto y no tienes con quién dejar a tu mascota?</h2>
+          <p>En Lima, miles de dueños enfrentan barreras reales cuando necesitan salir de urgencia o fuera de horario habitual.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card reveal">
+            <div class="card-icon coral" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="17" y1="8" x2="23" y2="14"/><line x1="23" y1="8" x2="17" y2="14"/></svg>
+            </div>
+            <h3>Sin red de apoyo inmediata en casa</h3>
+            <p>Muchos dueños que viven solos o en pareja no cuentan con familiares cercanos ni apoyo inmediato en el hogar ante fiestas, reuniones, cenas o emergencias laborales.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon coral" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <h3>Guarderías rígidas y con traslados</h3>
+            <p>Las guarderías y hoteles tradicionales exigen reservas con días de anticipación, tienen horarios rígidos y obligan a trasladar al animal, generándole estrés innecesario.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon coral" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <h3>Desconfianza en opciones informales</h3>
+            <p>Los cuidadores informales de redes sociales generan desconfianza por la falta de filtros de seguridad, ausencia de verificación de antecedentes y nulo respaldo ante imprevistos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         LA SOLUCIÓN / PROPUESTA DE VALOR (4 TARJETAS)
+         ====================================================================== -->
+    <section id="solucion" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">La Solución AmiPet</span>
+          <h2>Tranquilidad total para ti, bienestar en casa para tu mascota</h2>
+          <p>Nuestra propuesta de valor combina inmediatez tecnológica con protocolos estrictos de seguridad y respaldo médico.</p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card reveal">
+            <div class="card-icon teal" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <h3>1. Cuidado bajo demanda sin traslados</h3>
+            <p>Atención a domicilio por horas en tiempo real. Tu mascota permanece segura en su propio entorno sin estrés por desplazamientos.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon teal" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </div>
+            <h3>2. Seguridad y monitoreo continuo</h3>
+            <p>Cuidadores verificados con antecedentes, rastreo GPS en vivo durante toda la atención y reportes fotográficos cada 2 horas.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon green" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3>3. Pago protegido (Escrow)</h3>
+            <p>Tu dinero queda retenido de forma segura en la plataforma hasta que el cuidador finaliza el servicio y tú confirmas conformidad.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon coral" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <h3>4. Cobertura médica veterinaria</h3>
+            <p>Respaldo médico veterinario activo ante cualquier emergencia de salud que pudiera presentarse durante el servicio.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CÓMO FUNCIONA (CUSTOMER JOURNEY - 6 PASOS)
+         ====================================================================== -->
+    <section id="como-funciona" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Cómo Funciona</span>
+          <h2>Tu mascota cuidada en 6 pasos simples</h2>
+          <p>Desde que surge el imprevisto hasta que regresas a casa con total tranquilidad.</p>
+        </div>
+
+        <div class="timeline-grid">
+          <div class="step-card reveal">
+            <div class="step-number">1</div>
+            <h3>Encuentras AmiPet al instante</h3>
+            <p>Surge el imprevisto y encuentras AmiPet a través de un anuncio en Instagram/TikTok o buscando directamente en Google desde tu celular.</p>
+          </div>
+
+          <div class="step-card reveal">
+            <div class="step-number">2</div>
+            <h3>Filtras distrito y eliges paquete</h3>
+            <p>Seleccionas tu distrito (ej. San Miguel) y eliges el servicio que necesitas: Visita Express (1.5 h) o Cuidado Nocturno/Evento (4 h).</p>
+          </div>
+
+          <div class="step-card reveal">
+            <div class="step-number">3</div>
+            <h3>Revisas perfiles en tiempo real</h3>
+            <p>Exploras los cuidadores disponibles al momento, verificando sus reseñas, calificación y antecedentes validados.</p>
+          </div>
+
+          <div class="step-card reveal">
+            <div class="step-number">4</div>
+            <h3>Pagas digital y activas el chat</h3>
+            <p>Confirmas horario y pagas 100 % digital con Yape, Plin o tarjeta. El dinero queda retenido y recién entonces se habilita el chat directo con el cuidador.</p>
+          </div>
+
+          <div class="step-card reveal">
+            <div class="step-number">5</div>
+            <h3>Monitoreo GPS y fotos cada 2 h</h3>
+            <p>El cuidador acude a tu domicilio. Sigues su ubicación por GPS en vivo, recibes fotos cada 2 horas y cuentas con respaldo veterinario.</p>
+          </div>
+
+          <div class="step-card reveal">
+            <div class="step-number">6</div>
+            <h3>Confirmas, calificas y ganas puntos</h3>
+            <p>Al volver a casa confirmas conformidad (se libera el pago), calificas la atención y acumulas puntos: al 5.º servicio obtienes 20 % de descuento.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SERVICIOS, TARIFAS Y SIMULADOR INTERACTIVO
+         ====================================================================== -->
+    <section id="servicios" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Servicios y Tarifas Transparentes</span>
+          <h2>Tarifas claras y reparto justo para nuestros cuidadores</h2>
+          <p>Conoce el detalle de cada modalidad de atención y calcula el costo exacto de tu reserva.</p>
+        </div>
+
+        <div class="table-wrapper reveal">
+          <table>
+            <thead>
+              <tr>
+                <th>Servicio</th>
+                <th>Duración</th>
+                <th>Precio cliente</th>
+                <th>Pago al cuidador (75 %)</th>
+                <th>Ingreso AmiPet (25 %)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Visita Express</strong> (paseo, comida y compañía breve)</td>
+                <td>1.5 h</td>
+                <td><strong>S/ 36.00</strong></td>
+                <td>S/ 27.00</td>
+                <td>S/ 9.00</td>
+              </tr>
+              <tr>
+                <td><strong>Cuidado Nocturno / Evento</strong> (paquete estándar)</td>
+                <td>4 h</td>
+                <td><strong>S/ 68.00</strong></td>
+                <td>S/ 51.00</td>
+                <td>S/ 17.00</td>
+              </tr>
+              <tr>
+                <td><strong>Cuidado Nocturno SOS</strong> (recargo +15 % por urgencia)</td>
+                <td>4 h</td>
+                <td><strong>S/ 78.00</strong></td>
+                <td>S/ 58.50</td>
+                <td>S/ 19.50</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="surcharge-note reveal">
+          <strong>Nota sobre tarifa dinámica:</strong> El recargo del <strong>15 %</strong> aplica en reservas con <strong>menos de 2 horas de anticipación</strong>, en <strong>horario nocturno (después de las 8:00 p. m.)</strong> y en <strong>feriados</strong>.
+        </div>
+
+        <!-- SIMULADOR INTERACTIVO DE RESERVA -->
+        <div id="simulador" class="simulator-box reveal">
+          <div>
+            <span class="section-tag" style="margin-bottom:0.5rem;">Simulador Interactivo</span>
+            <h3 style="font-size:1.5rem; margin-bottom:0.4rem;">Calcula el costo de tu servicio</h3>
+            <p style="font-size:0.92rem; margin-bottom:1.35rem;">Selecciona tu distrito, modalidad y condiciones horarias para visualizar el desglose inmediato (herramienta de simulación).</p>
+
+            <div class="form-group">
+              <label for="simDistrict">Distrito de atención (Etapa 1 - Lima)</label>
+              <select id="simDistrict" class="form-control">
+                <option value="Magdalena del Mar">Magdalena del Mar</option>
+                <option value="Jesús María">Jesús María</option>
+                <option value="Pueblo Libre">Pueblo Libre</option>
+                <option value="San Miguel" selected>San Miguel</option>
+                <option value="Lince">Lince</option>
+                <option value="Surquillo">Surquillo</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="simService">Tipo de servicio</label>
+              <select id="simService" class="form-control">
+                <option value="express">Visita Express (1.5 h) — Base S/ 36.00</option>
+                <option value="nocturno" selected>Cuidado Nocturno / Evento (4 h) — Base S/ 68.00</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Condiciones de urgencia u horario (+15 % si aplica al menos una):</label>
+              <div class="checkbox-group">
+                <label class="checkbox-item">
+                  <input type="checkbox" id="condUrgent" />
+                  <span>Menos de 2 horas de anticipación</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" id="condNight" />
+                  <span>Horario nocturno (después de las 8:00 p. m.)</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" id="condHoliday" />
+                  <span>Día feriado</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="simulator-result" aria-live="polite">
+            <div>
+              <span class="sim-badge" id="simBadgeStatus">Tarifa Estándar</span>
+              <div style="font-size:0.9rem; opacity:0.9;" id="simSummaryTitle">Cuidado Nocturno / Evento (4 h) en San Miguel</div>
+              <div class="sim-price-main" id="simTotalPrice">S/ 68.00</div>
+              <div style="font-size:0.82rem; opacity:0.82;" id="simSurchargeInfo">Sin recargo adicional aplicado.</div>
+            </div>
+
+            <div class="sim-breakdown">
+              <div class="sim-row">
+                <span>Pago directo al cuidador (75 %):</span>
+                <strong id="simCaregiverPay">S/ 51.00</strong>
+              </div>
+              <div class="sim-row">
+                <span>Comisión plataforma AmiPet (25 %):</span>
+                <strong id="simPlatformFee">S/ 17.00</strong>
+              </div>
+              <div style="margin-top:0.75rem; font-size:0.78rem; opacity:0.8; background:rgba(0,0,0,0.2); padding:0.65rem; border-radius:8px;">
+                * Simulación referencial. El pago real se retiene (Escrow) vía Yape, Plin o tarjeta hasta confirmar conformidad.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEGURIDAD Y CONFIANZA + COMPARATIVA CON LA COMPETENCIA
+         ====================================================================== -->
+    <section id="seguridad" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Seguridad y Confianza</span>
+          <h2>6 pilares que blindan cada atención en tu hogar</h2>
+          <p>Diseñamos protocolos tecnológicos y operativos para que dejes tu hogar y a tu mascota con absoluta confianza.</p>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:4rem;">
+          <div class="card reveal">
+            <h3>Cuidadores verificados</h3>
+            <p>Filtro riguroso con validación de identidad, experiencia comprobable y verificación de antecedentes antes de activar cualquier perfil.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Rastreo GPS en tiempo real</h3>
+            <p>Monitorea la llegada del cuidador a tu domicilio y cualquier paseo autorizado en vivo desde la plataforma web.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Reportes fotográficos cada 2 h</h3>
+            <p>Recibe actualizaciones periódicas con fotografías para ver cómo come, juega y descansa tu mascota mientras estás fuera.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Respaldo veterinario de emergencia</h3>
+            <p>Cobertura médica veterinaria activa durante toda la reserva ante cualquier eventualidad de salud.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Pago retenido (Escrow)</h3>
+            <p>El pago con Yape, Plin o tarjeta queda protegido y solo se libera al cuidador cuando tú confirmas que todo salió bien.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Reseñas y calificaciones verificadas</h3>
+            <p>Solo dueños que completaron una reserva real pueden calificar y dejar comentarios sobre el desempeño del cuidador.</p>
+          </div>
+        </div>
+
+        <!-- TABLA COMPARATIVA CON LA COMPETENCIA -->
+        <div class="section-header reveal">
+          <span class="section-tag">Ventaja Competitiva</span>
+          <h2>¿Por qué elegir AmiPet frente a otras opciones en Lima?</h2>
+        </div>
+
+        <div class="table-wrapper reveal">
+          <table class="comp-table">
+            <thead>
+              <tr>
+                <th>Criterio</th>
+                <th>PaseaPerros.com</th>
+                <th>Paseadores.pe</th>
+                <th class="amipet-col">AmiPet</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Servicio principal</strong></td>
+                <td>Paseos, guardería diurna y hospedaje en casa del cuidador</td>
+                <td>Paseos y visitas de pet sitter a domicilio por distrito</td>
+                <td class="amipet-col">Cuidado a domicilio bajo demanda para emergencias y salidas imprevistas</td>
+              </tr>
+              <tr>
+                <td><strong>Tiempo de respuesta</strong></td>
+                <td>Variable (horas o días según disponibilidad)</td>
+                <td>Coordinación directa previa vía WhatsApp</td>
+                <td class="amipet-col">Inmediato (menos de 90 minutos) con cuidadores activos en tiempo real</td>
+              </tr>
+              <tr>
+                <td><strong>Canales de captación</strong></td>
+                <td>Web, buscador por distrito y SEO local</td>
+                <td>Web, blog SEO y contacto directo por WhatsApp</td>
+                <td class="amipet-col">Web responsive, pauta segmentada en Instagram/TikTok (horarios pico) y alianzas locales</td>
+              </tr>
+              <tr>
+                <td><strong>Seguridad y pagos</strong></td>
+                <td>Reserva web con perfiles calificados</td>
+                <td>Sin intermediación financiera (pago directo Yape/Plin al cuidador)</td>
+                <td class="amipet-col">Pago retenido (escrow) con Yape/Plin/tarjeta, GPS en vivo, reportes cada 2 h y respaldo veterinario</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         MERCADO, ESTADÍSTICAS ANIMADAS, BUYER PERSONA Y COBERTURA
+         ====================================================================== -->
+    <section id="mercado" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Mercado y Cliente</span>
+          <h2>Un mercado en crecimiento donde las mascotas son familia</h2>
+          <p>Datos oficiales sobre tenencia y gasto en mascotas en Lima Metropolitana y el Perú.</p>
+        </div>
+
+        <!-- 4 Contadores animados -->
+        <div class="grid-4">
+          <div class="stat-card reveal">
+            <div class="stat-number" data-target="59.6" data-suffix=" %" data-decimals="1">0 %</div>
+            <p>De los hogares de Lima Metropolitana tiene al menos una mascota (llega a <strong>59,8 %</strong> donde solo residen adultos).</p>
+            <span class="stat-source">Fuente: ENAHO-INEI, difundido por El Peruano, 2026</span>
+          </div>
+
+          <div class="stat-card reveal">
+            <div class="stat-number" data-prefix="S/ " data-target="314" data-decimals="0">S/ 0</div>
+            <p>Gasto promedio mensual de los limeños en el cuidado de sus mascotas (<strong>S/ 298,6 millones</strong> mensuales a nivel nacional).</p>
+            <span class="stat-source">Fuente: INEI, reportado por El Comercio, 2026</span>
+          </div>
+
+          <div class="stat-card reveal">
+            <div class="stat-number" data-target="85.5" data-suffix=" %" data-decimals="1">0 %</div>
+            <p>De los hogares con perros en Lima Metropolitana y Callao los cría por compañía y afecto.</p>
+            <span class="stat-source">Fuente: El Peruano, 2026</span>
+          </div>
+
+          <div class="stat-card reveal">
+            <div class="stat-number" data-target="56" data-suffix=" %" data-decimals="0">0 %</div>
+            <p>De los limeños considera a sus mascotas como hijos dentro de su núcleo familiar.</p>
+            <span class="stat-source">Fuente: El Comercio, 2026</span>
+          </div>
+        </div>
+
+        <!-- Público Objetivo y Buyer Persona: Kamila Reyes -->
+        <div class="persona-wrapper">
+          <div class="card reveal">
+            <span class="section-tag">Público Objetivo</span>
+            <h3 style="font-size:1.35rem; margin-bottom:0.85rem;">Perfil del cliente ideal</h3>
+            <ul class="persona-list">
+              <li><strong>Demografía:</strong> Hombres y mujeres de 24 a 45 años, NSE B y C, que viven solos o en pareja sin hijos.</li>
+              <li><strong>Comportamiento de compra:</strong> Compran desde el celular, comparan reseñas y pagan con Yape, Plin o tarjeta.</li>
+              <li><strong>Psicografía:</strong> Estilo de vida urbano y social; sienten culpa o ansiedad al dejar solas a sus mascotas ante imprevistos.</li>
+              <li><strong>Valores:</strong> Bienestar animal, puntualidad y transparencia en el servicio.</li>
+              <li><strong>Consumo digital:</strong> Usuarios activos de Instagram, TikTok, WhatsApp y apps de delivery y movilidad.</li>
+            </ul>
+          </div>
+
+          <article class="persona-card reveal">
+            <div class="persona-header">
+              <div class="persona-avatar" aria-hidden="true">KR</div>
+              <div>
+                <span style="font-size:0.78rem; font-weight:700; color:var(--color-accent); text-transform:uppercase;">Buyer Persona</span>
+                <h3 style="font-size:1.3rem;">Kamila Reyes, 26 años</h3>
+                <p style="font-size:0.88rem;">Comunicadora audiovisual · NSE B · Departamento propio en San Isidro · Vive con su perro adulto "Toby"</p>
+              </div>
+            </div>
+            <p style="font-size:0.92rem; margin-bottom:0.9rem;">Trabaja a tiempo completo, tiene reuniones fuera de horario y sale algunos fines de semana.</p>
+            <ul class="persona-list">
+              <li><strong>Necesidad:</strong> Un cuidador de confianza que acompañe a Toby unas horas ante una salida o imprevisto, para irse con tranquilidad.</li>
+              <li><strong>Motivaciones:</strong> Que Toby no se sienta solo ni estresado, recibir fotos mientras está fuera y saber que habrá apoyo veterinario si algo ocurre.</li>
+              <li><strong>Dificultades:</strong> No tiene familiares cerca, la guardería la complica (reservar y trasladar a Toby) y le cuesta confiar en desconocidos de redes sociales.</li>
+              <li><strong>Comportamiento digital:</strong> Usa el celular a diario, descubre servicios en Instagram y TikTok, revisa reseñas, comentarios y seguidores de la página, pide recomendaciones y prefiere reservar al momento y pagar con Yape, Plin o tarjeta.</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Cobertura Geográfica -->
+        <div class="card reveal" style="margin-top:3rem;">
+          <div class="coverage-grid">
+            <div>
+              <span class="section-tag">Cobertura Geográfica · Lima</span>
+              <h3 style="font-size:1.45rem; margin-bottom:0.65rem;">Etapa 1: 6 distritos estratégicos de Lima Metropolitana</h3>
+              <p>Iniciamos operaciones concentrando nuestra oferta de cuidadores verificados para garantizar respuestas menores a 90 minutos, con expansión progresiva a otros distritos de Lima Metropolitana.</p>
+
+              <div class="district-chips">
+                <span class="chip">📍 Magdalena del Mar</span>
+                <span class="chip">📍 Jesús María</span>
+                <span class="chip">📍 Pueblo Libre</span>
+                <span class="chip">📍 San Miguel</span>
+                <span class="chip">📍 Lince</span>
+                <span class="chip">📍 Surquillo</span>
+              </div>
+            </div>
+
+            <!-- Mapa esquemático SVG inline -->
+            <div style="background:var(--bg-body); border-radius:var(--radius-md); padding:1.25rem; border:1px solid var(--border-color); text-align:center;">
+              <svg viewBox="0 0 420 230" width="100%" height="auto" role="img" aria-label="Mapa esquemático de cobertura Etapa 1 en Lima">
+                <rect width="420" height="230" rx="12" fill="#E6F1F4"/>
+                <!-- Franja costera esquemática -->
+                <path d="M0 175 Q140 190 290 215 L0 230 Z" fill="#BCE0EA"/>
+                <text x="18" y="216" fill="#0F4C5C" font-size="11" font-family="Inter, sans-serif" font-weight="600">Costa Verde · Lima</text>
+
+                <!-- Nodos de distritos Etapa 1 -->
+                <g fill="#0F4C5C">
+                  <rect x="25" y="105" width="96" height="32" rx="16"/>
+                  <text x="73" y="125" fill="#FFF" font-size="11" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="600">San Miguel</text>
+
+                  <rect x="85" y="55" width="104" height="32" rx="16"/>
+                  <text x="137" y="75" fill="#FFF" font-size="11" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="600">Pueblo Libre</text>
+
+                  <rect x="135" y="125" width="128" height="32" rx="16"/>
+                  <text x="199" y="145" fill="#FFF" font-size="11" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="600">Magdalena del Mar</text>
+
+                  <rect x="205" y="45" width="102" height="32" rx="16"/>
+                  <text x="256" y="65" fill="#FFF" font-size="11" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="600">Jesús María</text>
+
+                  <rect x="275" y="92" width="76" height="32" rx="16"/>
+                  <text x="313" y="112" fill="#FFF" font-size="11" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="600">Lince</text>
+
+                  <rect x="305" y="145" width="92" height="32" rx="16" fill="#F26430"/>
+                  <text x="351" y="165" fill="#FFF" font-size="11" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="600">Surquillo</text>
+                </g>
+              </svg>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Zona de cobertura inicial Etapa 1 · Expansión progresiva en Lima Metropolitana</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         MODELO DE NEGOCIO, ANTI-DESINTERMEDIACIÓN Y BUSINESS MODEL CANVAS
+         ====================================================================== -->
+    <section id="modelo-negocio" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Modelo de Negocio</span>
+          <h2>Marketplace escalable sin costos fijos de infraestructura</h2>
+          <p>Monetizamos la intermediación tecnológica, la seguridad y la rapidez, conectando oferta y demanda sin planilla fija ni locales físicos.</p>
+        </div>
+
+        <!-- Fuentes de ingreso -->
+        <div class="grid-3" style="margin-bottom:3rem;">
+          <article class="card reveal">
+            <div class="card-icon teal" aria-hidden="true"><strong>25%</strong></div>
+            <h3>1. Comisión fija por servicio</h3>
+            <p>Fuente principal de ingresos: AmiPet retiene el <strong>25 %</strong> por cada servicio completado y transfiere el <strong>75 %</strong> al cuidador.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon coral" aria-hidden="true"><strong>+15%</strong></div>
+            <h3>2. Tarifa dinámica "Último Minuto"</h3>
+            <p>Recargo del <strong>15 %</strong> aplicable a reservas urgentes (menos de 2 h), horario nocturno (después de las 8:00 p. m.) y feriados.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon green" aria-hidden="true"><strong>S/ 29.90</strong></div>
+            <h3>3. Plan Cuidador Destacado</h3>
+            <p>Membresía mensual opcional de <strong>S/ 29.90/mes</strong>: mejores posiciones de búsqueda en su distrito, insignia "Respuesta Rápida" y comisión reducida del 25 % al 20 %.</p>
+          </article>
+        </div>
+
+        <!-- Estrategia anti-desintermediación (3 tarjetas con check) -->
+        <h3 style="text-align:center; margin-bottom:1.5rem; font-size:1.35rem;">Estrategia anti-desintermediación (protección de la plataforma)</h3>
+        <div class="grid-3" style="margin-bottom:3.5rem;">
+          <div class="card reveal" style="border-left:4px solid var(--color-success);">
+            <h3>✓ Respaldo veterinario exclusivo</h3>
+            <p>La cobertura médica veterinaria ante emergencias aplica únicamente para reservas gestionadas y pagadas dentro de AmiPet.</p>
+          </div>
+          <div class="card reveal" style="border-left:4px solid var(--color-success);">
+            <h3>✓ Privacidad de contacto</h3>
+            <p>El chat interno bloquea automáticamente números telefónicos y enlaces externos antes de que se confirme el pago protegido.</p>
+          </div>
+          <div class="card reveal" style="border-left:4px solid var(--color-success);">
+            <h3>✓ Beneficios por recurrencia</h3>
+            <p>Puntos y <strong>20 % de descuento en el 5.º servicio</strong> para dueños; prioridad en el algoritmo para cuidadores con alta tasa de reservas internas.</p>
+          </div>
+        </div>
+
+        <!-- ¿Por qué plataforma web y no app? -->
+        <div class="card reveal" style="background:var(--color-primary-tint); border-color:var(--color-primary); margin-bottom:4rem;">
+          <h3 style="margin-bottom:0.65rem;">¿Por qué una plataforma web responsive y no una app nativa?</h3>
+          <p style="color:var(--text-main);">
+            Los usuarios contratan de forma rápida e impulsiva desde el celular; la web elimina la fricción de descargar e instalar una app en plena emergencia, permitiendo reservar en segundos desde un enlace en Instagram, TikTok o Google. Además, automatiza geolocalización por distrito, validación de perfiles, bloqueo de contacto previo al pago y retención financiera, requiriendo menor inversión y tiempo de despliegue que apps nativas para iOS y Android, lo que destina mayor presupuesto a marketing y validación de cuidadores.
+          </p>
+        </div>
+
+        <!-- BUSINESS MODEL CANVAS (CUADRÍCULA DE 9 BLOQUES) -->
+        <div class="section-header reveal" style="margin-bottom:1.5rem;">
+          <span class="section-tag">Arquitectura Estratégica</span>
+          <h2>Business Model Canvas — AmiPet</h2>
+        </div>
+
+        <div class="bmc-grid reveal">
+          <div class="bmc-block bmc-partners">
+            <h4>1. Socios Clave</h4>
+            <ul>
+              <li>Clínicas y médicos veterinarios aliados.</li>
+              <li>Proveedores tecnológicos (pasarelas Yape/Plin/tarjetas, cloud/GPS).</li>
+              <li>Facultades de veterinaria para reclutar cuidadores capacitados.</li>
+              <li>Pet shops y comercios locales pet friendly.</li>
+            </ul>
+          </div>
+
+          <div class="bmc-block bmc-activities">
+            <h4>2. Actividades Clave</h4>
+            <ul>
+              <li>Desarrollo y optimización de la plataforma y algoritmo de asignación.</li>
+              <li>Reclutamiento, verificación de antecedentes y capacitación de cuidadores.</li>
+              <li>Marketing digital (Instagram/TikTok).</li>
+              <li>Monitoreo de calidad, soporte y seguridad durante el servicio.</li>
+            </ul>
+          </div>
+
+          <div class="bmc-block bmc-resources">
+            <h4>6. Recursos Clave</h4>
+            <ul>
+              <li>Plataforma web responsive con bloqueo de datos previo al pago.</li>
+              <li>Geolocalización GPS y pasarela de pagos protegidos.</li>
+              <li>Red de cuidadores evaluados y verificados.</li>
+              <li>Red de respaldo veterinario y reputación de marca.</li>
+            </ul>
+          </div>
+
+          <div class="bmc-block bmc-value highlight-block">
+            <h4>3. Propuesta de Valor</h4>
+            <ul>
+              <li>Cuidado a domicilio bajo demanda y en tiempo real, sin traslados.</li>
+              <li>Seguridad con cuidadores verificados, GPS y reportes fotográficos cada 2 horas.</li>
+              <li>Pago protegido (Escrow) y cobertura veterinaria.</li>
+            </ul>
+          </div>
+
+          <div class="bmc-block bmc-relations">
+            <h4>4. Relaciones con Clientes</h4>
+            <ul>
+              <li>Programa de fidelización con descuentos desde el 5.º servicio.</li>
+              <li>Incentivos a cuidadores con mayor asignación según desempeño.</li>
+              <li>Confianza mediante reseñas verificadas.</li>
+              <li>Soporte directo y atención ante emergencias veterinarias.</li>
+            </ul>
+          </div>
+
+          <div class="bmc-block bmc-channels">
+            <h4>7. Canales</h4>
+            <ul>
+              <li>SEO local y pauta segmentada en Instagram/TikTok.</li>
+              <li>Alianzas con negocios pet friendly.</li>
+              <li>Plataforma web responsive 100 % digital.</li>
+              <li>Chat interno y WhatsApp para comunicación operativa.</li>
+            </ul>
+          </div>
+
+          <div class="bmc-block bmc-segments">
+            <h4>5. Segmentos de Clientes</h4>
+            <ul>
+              <li>Dueños de mascotas de 24 a 45 años (NSE B y C) en distritos seleccionados de Lima que viven solos o sin red de apoyo.</li>
+              <li>Cuidadores independientes (estudiantes de veterinaria o personas con experiencia comprobable que buscan ingresos flexibles).</li>
+            </ul>
+          </div>
+
+          <div class="bmc-block bmc-costs">
+            <h4>8. Estructura de Costos</h4>
+            <ul>
+              <li>Tecnología (desarrollo, hosting, soporte, APIs de mapas y pagos).</li>
+              <li>Operaciones y seguridad (verificación y respaldo veterinario).</li>
+              <li>Comisiones por procesamiento de pagos.</li>
+              <li>Inversión en publicidad digital y alianzas.</li>
+            </ul>
+          </div>
+
+          <div class="bmc-block bmc-revenue">
+            <h4>9. Fuentes de Ingreso</h4>
+            <ul>
+              <li>Comisión fija del 25 % por servicio completado.</li>
+              <li>Tarifa dinámica "Último Minuto" con recargo del 15 %.</li>
+              <li>Membresía opcional "Plan Cuidador Destacado" de S/ 29.90 al mes.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PREGUNTAS FRECUENTES (ACORDEÓN DE 5 FAQS)
+         ====================================================================== -->
+    <section id="faq" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Preguntas Frecuentes</span>
+          <h2>Resolvemos tus dudas sobre AmiPet</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>1. ¿En cuánto tiempo llega un cuidador a mi domicilio?</span>
+              <span class="faq-chevron">▼</span>
+            </button>
+            <div class="faq-answer">
+              <p>AmiPet opera bajo demanda en tiempo real y conecta tu solicitud con cuidadores activos en tu distrito en menos de 90 minutos.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>2. ¿Qué métodos de pago acepta la plataforma?</span>
+              <span class="faq-chevron">▼</span>
+            </button>
+            <div class="faq-answer">
+              <p>El pago es 100 % digital a través de Yape, Plin o tarjeta. Una vez confirmado el pago, se habilita el chat directo con el cuidador asignado.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>3. ¿Cómo funciona el pago retenido (Escrow)?</span>
+              <span class="faq-chevron">▼</span>
+            </button>
+            <div class="faq-answer">
+              <p>Cuando reservas, el dinero queda retenido de forma segura en AmiPet y solo se libera al cuidador cuando finaliza el servicio y tú confirmas tu conformidad al regresar a casa.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>4. ¿Qué ocurre si se presenta una emergencia veterinaria durante el servicio?</span>
+              <span class="faq-chevron">▼</span>
+            </button>
+            <div class="faq-answer">
+              <p>Todas las reservas pagadas dentro de AmiPet cuentan con respaldo y cobertura médica veterinaria de emergencia activa durante toda la atención, además de monitoreo GPS y reportes fotográficos cada 2 horas.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>5. ¿Qué requisitos necesito para postular como cuidador en AmiPet?</span>
+              <span class="faq-chevron">▼</span>
+            </button>
+            <div class="faq-answer">
+              <p>Convocamos a estudiantes de veterinaria o personas independientes con experiencia comprobable en el cuidado de mascotas que superen nuestro proceso de validación de identidad y verificación de antecedentes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECCIÓN "SÉ CUIDADOR" (CTA + FORMULARIO DE POSTULACIÓN DEMO)
+         ====================================================================== -->
+    <section id="cuidadores" class="section">
+      <div class="container">
+        <div class="caregiver-box reveal">
+          <div>
+            <span class="section-tag" style="background:rgba(255,255,255,0.16); color:#fff;">Únete como Cuidador</span>
+            <h2 style="font-size:clamp(1.7rem, 3.2vw, 2.3rem); margin-bottom:1rem;">Genera ingresos flexibles cuidando mascotas en tu distrito</h2>
+            <p style="margin-bottom:1.5rem;">
+              Si eres estudiante de veterinaria o cuentas con experiencia verificable en el cuidado de mascotas, postula para formar parte de nuestra red de cuidadores independientes en Lima.
+            </p>
+
+            <ul style="display:flex; flex-direction:column; gap:0.85rem; font-size:0.96rem;">
+              <li>✅ <strong>Horarios flexibles:</strong> Actívate y acepta reservas según tu disponibilidad.</li>
+              <li>✅ <strong>Recibe el 75 % de cada servicio</strong> (o <strong>80 %</strong> con el Plan Cuidador Destacado de S/ 29.90/mes).</li>
+              <li>✅ <strong>Pago protegido y garantizado:</strong> El dinero del cliente ya está retenido antes de iniciar la visita.</li>
+            </ul>
+          </div>
+
+          <div class="caregiver-form-card">
+            <h3>Postulación de Cuidador (Demo)</h3>
+            <form id="caregiverForm" novalidate>
+              <div class="form-group">
+                <label for="cgName">Nombre completo</label>
+                <input type="text" id="cgName" class="form-control" placeholder="Ej. Valeria Mendoza" required />
+              </div>
+
+              <div class="form-group">
+                <label for="cgDistrict">Distrito de residencia / cobertura</label>
+                <select id="cgDistrict" class="form-control" required>
+                  <option value="">Selecciona un distrito...</option>
+                  <option value="Magdalena del Mar">Magdalena del Mar</option>
+                  <option value="Jesús María">Jesús María</option>
+                  <option value="Pueblo Libre">Pueblo Libre</option>
+                  <option value="San Miguel">San Miguel</option>
+                  <option value="Lince">Lince</option>
+                  <option value="Surquillo">Surquillo</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="cgExperience">Perfil / Experiencia verificable</label>
+                <select id="cgExperience" class="form-control" required>
+                  <option value="">Selecciona tu perfil...</option>
+                  <option value="Estudiante de Medicina Veterinaria">Estudiante de Medicina Veterinaria</option>
+                  <option value="Cuidador independiente con experiencia comprobable">Cuidador independiente con experiencia comprobable</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="cgEmail">Correo electrónico</label>
+                <input type="email" id="cgEmail" class="form-control" placeholder="correo@ejemplo.com" required />
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;">Enviar postulación</button>
+              <div id="caregiverFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER Y FUENTES
+       ======================================================================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#inicio" class="brand-logo" style="color:#fff; margin-bottom:0.85rem;">
+            <span>Ami<span class="accent-dot">Pet</span></span>
+          </a>
+          <p style="color:rgba(255,255,255,0.82); font-size:0.9rem; margin-bottom:1rem;">
+            <strong>Objetivo general:</strong> Consolidar a AmiPet como la plataforma web intermediaria de referencia en Lima para el cuidado de mascotas bajo demanda en situaciones imprevistas, conectando de forma rápida, segura y rastreable a dueños de los sectores B y C con cuidadores verificados, con un modelo rentable y escalable basado en comisiones.
+          </p>
+        </div>
+
+        <div>
+          <h4>Navegación</h4>
+          <ul>
+            <li><a href="#problema">El Problema</a></li>
+            <li><a href="#como-funciona">Cómo funciona</a></li>
+            <li><a href="#servicios">Servicios y tarifas</a></li>
+            <li><a href="#simulador">Simulador de reserva</a></li>
+            <li><a href="#seguridad">Seguridad y comparativa</a></li>
+            <li><a href="#mercado">Mercado y Buyer Persona</a></li>
+            <li><a href="#modelo-negocio">Modelo de negocio y BMC</a></li>
+            <li><a href="#cuidadores">Quiero ser cuidador</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Distritos de Cobertura (Etapa 1)</h4>
+          <ul>
+            <li>Magdalena del Mar</li>
+            <li>Jesús María</li>
+            <li>Pueblo Libre</li>
+            <li>San Miguel</li>
+            <li>Lince</li>
+            <li>Surquillo</li>
+          </ul>
+          <p style="font-size:0.82rem; color:rgba(255,255,255,0.7); margin-top:0.5rem;">Expansión progresiva a otros distritos de Lima Metropolitana.</p>
+        </div>
+      </div>
+
+      <!-- Fuentes citadas -->
+      <div class="sources-box">
+        <h5>Fuentes de referencia:</h5>
+        <ul>
+          <li>INEI (8 sept. 2026). "INEI: 64,0 % de los hogares del Perú tiene mascotas".</li>
+          <li>Diario Oficial El Peruano (8 sept. 2026). "INEI: el 64 % de los hogares peruanos tiene mascota".</li>
+          <li>Agencia Andina (8 sept. 2026). "Peruanos destinan entre S/ 53 y S/ 88 al mes al cuidado de sus mascotas".</li>
+          <li>El Comercio (3 nov. 2026). "El 56 % de limeños considera a sus mascotas como hijos…".</li>
+          <li>Gestión (15 abr. 2026). "Perros y gatos disparan el gasto familiar en Lima".</li>
+        </ul>
+      </div>
+
+      <div class="academic-legend">
+        Proyecto académico — Diseño de Negocios Digitales (NRC 1608), Instituto San Ignacio de Loyola (ISIL), Lima, Perú.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       JAVASCRIPT INTERACTIVO (MENÚ MÓVIL, SIMULADOR, CONTADORES, FAQ, FORMULARIO)
+       ======================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* ----------------------------------------------------------------------
+         1. MENÚ HAMBURGUESA MÓVIL
+         ---------------------------------------------------------------------- */
+      const hamburgerBtn = document.getElementById('hamburgerBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+
+      hamburgerBtn.addEventListener('click', () => {
+        const isOpen = mobileMenu.classList.toggle('open');
+        hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      // Cerrar menú móvil al hacer clic en un enlace
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.remove('open');
+          hamburgerBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         2. ANIMACIONES AL HACER SCROLL (INTERSECTION OBSERVER)
+         ---------------------------------------------------------------------- */
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+      /* ----------------------------------------------------------------------
+         3. SIMULADOR INTERACTIVO DE RESERVA Y TARIFAS
+         ---------------------------------------------------------------------- */
+      const simDistrict = document.getElementById('simDistrict');
+      const simService = document.getElementById('simService');
+      const condUrgent = document.getElementById('condUrgent');
+      const condNight = document.getElementById('condNight');
+      const condHoliday = document.getElementById('condHoliday');
+
+      const simBadgeStatus = document.getElementById('simBadgeStatus');
+      const simSummaryTitle = document.getElementById('simSummaryTitle');
+      const simTotalPrice = document.getElementById('simTotalPrice');
+      const simSurchargeInfo = document.getElementById('simSurchargeInfo');
+      const simCaregiverPay = document.getElementById('simCaregiverPay');
+      const simPlatformFee = document.getElementById('simPlatformFee');
+
+      function updateSimulator() {
+        const district = simDistrict.value;
+        const serviceKey = simService.value;
+        const hasSurcharge = condUrgent.checked || condNight.checked || condHoliday.checked;
+
+        let basePrice = 68.00;
+        let serviceLabel = 'Cuidado Nocturno / Evento (4 h)';
+
+        if (serviceKey === 'express') {
+          basePrice = 36.00;
+          serviceLabel = 'Visita Express (1.5 h)';
+        }
+
+        // Aplicar recargo del 15 % si corresponde (manteniendo la referencia exacta S/ 78.00 para Nocturno SOS)
+        let finalPrice = basePrice;
+        if (hasSurcharge) {
+          if (serviceKey === 'nocturno') {
+            // 68 * 1.15 = 78.20, tabla oficial indica S/ 78.00 para Cuidado Nocturno SOS
+            finalPrice = 78.00;
+            serviceLabel = 'Cuidado Nocturno SOS (4 h)';
+          } else {
+            // 36 * 1.15 = 41.40
+            finalPrice = Number((basePrice * 1.15).toFixed(2));
+            serviceLabel = 'Visita Express Urgente / Nocturna (1.5 h)';
+          }
+        }
+
+        const caregiverAmount = (finalPrice * 0.75).toFixed(2);
+        const platformAmount = (finalPrice * 0.25).toFixed(2);
+
+        // Actualizar interfaz
+        simSummaryTitle.textContent = `${serviceLabel} en ${district}`;
+        simTotalPrice.textContent = `S/ ${finalPrice.toFixed(2)}`;
+        simCaregiverPay.textContent = `S/ ${caregiverAmount}`;
+        simPlatformFee.textContent = `S/ ${platformAmount}`;
+
+        if (hasSurcharge) {
+          simBadgeStatus.textContent = 'Tarifa Dinámica (+15 % aplicado)';
+          simBadgeStatus.style.backgroundColor = '#F26430';
+          simSurchargeInfo.textContent = 'Incluye recargo del 15 % por urgencia (< 2 h), horario nocturno (> 8:00 p. m.) o feriado.';
+        } else {
+          simBadgeStatus.textContent = 'Tarifa Estándar';
+          simBadgeStatus.style.backgroundColor = '#16805A';
+          simSurchargeInfo.textContent = 'Sin recargo adicional aplicado.';
+        }
+      }
+
+      [simDistrict, simService, condUrgent, condNight, condHoliday].forEach(el => {
+        el.addEventListener('change', updateSimulator);
+      });
+      updateSimulator();
+
+      /* ----------------------------------------------------------------------
+         4. CONTADORES ANIMADOS DE MERCADO
+         ---------------------------------------------------------------------- */
+      const statNumbers = document.querySelectorAll('.stat-number');
+      const statsObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const target = parseFloat(el.dataset.target);
+          const prefix = el.dataset.prefix || '';
+          const suffix = el.dataset.suffix || '';
+          const decimals = parseInt(el.dataset.decimals || '0', 10);
+          const duration = 1400;
+          const startTime = performance.now();
+
+          function animateCounter(currentTime) {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const currentVal = (target * eased).toFixed(decimals).replace('.', ',');
+            el.textContent = `${prefix}${currentVal}${suffix}`;
+
+            if (progress < 1) {
+              requestAnimationFrame(animateCounter);
+            }
+          }
+
+          requestAnimationFrame(animateCounter);
+          observer.unobserve(el);
+        });
+      }, { threshold: 0.35 });
+
+      statNumbers.forEach(num => statsObserver.observe(num));
+
+      /* ----------------------------------------------------------------------
+         5. ACORDEÓN DE PREGUNTAS FRECUENTES (FAQ)
+         ---------------------------------------------------------------------- */
+      document.querySelectorAll('.faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.parentElement;
+          const isActive = item.classList.toggle('active');
+          btn.setAttribute('aria-expanded', String(isActive));
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         6. VALIDACIÓN DEL FORMULARIO DEMO DE CUIDADORES
+         ---------------------------------------------------------------------- */
+      const caregiverForm = document.getElementById('caregiverForm');
+      const caregiverFeedback = document.getElementById('caregiverFeedback');
+
+      caregiverForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('cgName').value.trim();
+        const district = document.getElementById('cgDistrict').value;
+        const experience = document.getElementById('cgExperience').value;
+        const email = document.getElementById('cgEmail').value.trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!name || !district || !experience || !emailRegex.test(email)) {
+          caregiverFeedback.className = 'form-feedback error';
+          caregiverFeedback.textContent = 'Por favor, completa todos los campos correctamente e ingresa un correo válido.';
+          return;
+        }
+
+        caregiverFeedback.className = 'form-feedback success';
+        caregiverFeedback.textContent = `¡Gracias, ${name}! Tu postulación simulada para cubrir ${district} (${experience}) ha sido registrada. Nuestro equipo iniciará la validación de antecedentes vía ${email}.`;
+        caregiverForm.reset();
+      });
+    });
+  </script>
+</body>
+</html>
